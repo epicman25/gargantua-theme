@@ -19,13 +19,23 @@
       <feGaussianBlur in="warped" stdDeviation="4"/>
     </filter>
 
-    <!-- 3D Accretion Disk Occlusion Clip Paths -->
-    <clipPath id="diskRearClip">
-      <rect x="-1300" y="-600" width="2600" height="600"/>
-    </clipPath>
-    <clipPath id="diskFrontClip">
-      <rect x="-1300" y="0" width="2600" height="600"/>
-    </clipPath>
+    <!-- 3D Accretion Disk Feathered Occlusion Masks (seam-free transition) -->
+    <linearGradient id="rearFadeGrad" x1="0" y1="-80" x2="0" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="frontFadeGrad" x1="0" y1="-55" x2="0" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <mask id="diskRearMask" maskUnits="userSpaceOnUse" x="-1400" y="-650" width="2800" height="1300">
+      <rect x="-1400" y="-650" width="2800" height="570" fill="#FFFFFF"/>
+      <rect x="-1400" y="-80" width="2800" height="135" fill="url(#rearFadeGrad)"/>
+    </mask>
+    <mask id="diskFrontMask" maskUnits="userSpaceOnUse" x="-1400" y="-650" width="2800" height="1300">
+      <rect x="-1400" y="-55" width="2800" height="135" fill="url(#frontFadeGrad)"/>
+      <rect x="-1400" y="80" width="2800" height="570" fill="#FFFFFF"/>
+    </mask>
 
     <!-- Void & Ambient Nebula Gradients -->
     <radialGradient id="coreAmbient" cx="50%" cy="46%" r="52%">
@@ -329,7 +339,7 @@
     <g class="camera-float">
 
     <!-- LAYER A: Rear Half of 3/4 Accretion Disk (receding, hazier behind event horizon) -->
-    <g transform="rotate(7)" clip-path="url(#diskRearClip)">
+    <g transform="rotate(7)" mask="url(#diskRearMask)">
       <ellipse cx="0" cy="0" rx="980" ry="265" fill="none" stroke="url(#diskRearGlow)" stroke-width="58" filter="url(#blurWide)" opacity="0.58"/>
       <ellipse cx="0" cy="0" rx="770" ry="208" fill="none" stroke="url(#diskRearGlow)" stroke-width="44" filter="url(#plasmaWarp)" opacity="0.56"/>
       <ellipse cx="0" cy="0" rx="610" ry="166" fill="none" stroke="url(#diskDustBand)" stroke-width="24" filter="url(#blurMid)" opacity="0.68"/>
@@ -383,7 +393,7 @@
     <ellipse class="photon-pulse" cx="-150" cy="8" rx="320" ry="3.5" transform="rotate(4 -150 8)" fill="url(#anamorphicFlare)" filter="url(#blurSoft)" opacity="0.72"/>
 
     <!-- LAYER D: Front Half of 3/4 Accretion Disk (closer, thicker, sharper, Doppler-beamed) -->
-    <g transform="rotate(7)" clip-path="url(#diskFrontClip)">
+    <g transform="rotate(7)" mask="url(#diskFrontMask)">
       <!-- Wide warm copper-amber foreground glow -->
       <ellipse cx="0" cy="0" rx="990" ry="268" fill="none" stroke="url(#diskFrontGlow)" stroke-width="82" filter="url(#blurWide)" opacity="0.78"/>
       <ellipse cx="0" cy="0" rx="790" ry="214" fill="none" stroke="url(#diskFrontGlow)" stroke-width="64" filter="url(#plasmaWarp)" opacity="0.76"/>

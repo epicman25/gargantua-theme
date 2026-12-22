@@ -15,12 +15,22 @@
       <feGaussianBlur in="warped" stdDeviation="8"/>
     </filter>
 
-    <clipPath id="lightRearClip">
-      <rect x="-1200" y="-600" width="2400" height="600"/>
-    </clipPath>
-    <clipPath id="lightFrontClip">
-      <rect x="-1200" y="0" width="2400" height="600"/>
-    </clipPath>
+    <linearGradient id="rearFadeGrad" x1="0" y1="-80" x2="0" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="frontFadeGrad" x1="0" y1="-55" x2="0" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <mask id="lightRearMask" maskUnits="userSpaceOnUse" x="-1400" y="-650" width="2800" height="1300">
+      <rect x="-1400" y="-650" width="2800" height="570" fill="#FFFFFF"/>
+      <rect x="-1400" y="-80" width="2800" height="135" fill="url(#rearFadeGrad)"/>
+    </mask>
+    <mask id="lightFrontMask" maskUnits="userSpaceOnUse" x="-1400" y="-650" width="2800" height="1300">
+      <rect x="-1400" y="-55" width="2800" height="135" fill="url(#frontFadeGrad)"/>
+      <rect x="-1400" y="80" width="2800" height="570" fill="#FFFFFF"/>
+    </mask>
 
     <!-- Miller's Planet Orbital Daylight Sky -->
     <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -123,7 +133,7 @@
   <g transform="translate(960, 520)">
     <g class="sky-float">
     <!-- Rear 3/4 accretion arc -->
-    <g transform="rotate(7)" clip-path="url(#lightRearClip)">
+    <g transform="rotate(7)" mask="url(#lightRearMask)">
       <ellipse cx="0" cy="0" rx="840" ry="225" fill="none" stroke="url(#lightRingGrad)" stroke-width="46" filter="url(#blurGlow)" opacity="0.58"/>
       <ellipse cx="0" cy="0" rx="540" ry="145" fill="none" stroke="url(#lightRingGrad)" stroke-width="22" filter="url(#blurMid)" opacity="0.65"/>
       <ellipse class="light-stream" cx="0" cy="0" rx="410" ry="112" fill="none" stroke="#FFFFFF" stroke-width="3" filter="url(#blurSoft)" opacity="0.72"/>
@@ -140,7 +150,7 @@
     <circle class="ring-shimmer" cx="0" cy="0" r="141" fill="none" stroke="#FFFFFF" stroke-width="2.2" filter="url(#blurSoft)" opacity="0.76"/>
 
     <!-- Front 3/4 accretion arc -->
-    <g transform="rotate(7)" clip-path="url(#lightFrontClip)">
+    <g transform="rotate(7)" mask="url(#lightFrontMask)">
       <ellipse cx="0" cy="0" rx="840" ry="225" fill="none" stroke="url(#lightRingGrad)" stroke-width="52" filter="url(#blurGlow)" opacity="0.72"/>
       <ellipse cx="0" cy="0" rx="540" ry="145" fill="none" stroke="url(#lightRingGrad)" stroke-width="26" filter="url(#blurMid)" opacity="0.82"/>
       <ellipse cx="0" cy="0" rx="340" ry="92" fill="none" stroke="#FFFFFF" stroke-width="9" filter="url(#blurSoft)" opacity="0.86"/>
