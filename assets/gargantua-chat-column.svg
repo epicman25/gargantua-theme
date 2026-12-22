@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="columnScrim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B0D10" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#0B0D10" stop-opacity="0.54"/>
+      <stop offset="50%" stop-color="#0B0D10" stop-opacity="0.60"/>
+      <stop offset="90%" stop-color="#0B0D10" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#0B0D10" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#columnScrim)"/>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "name": "gargantua-theme",
+  "displayName": "Gargantua",
+  "version": "1.0.0",
+  "description": "Interstellar Gargantua dark and light themes with 3D CSS-animated space wallpapers, champagne-amber accretion accents, and cool starlight highlights.",
+  "author": {
+    "name": "Tejeshwar Reddy",
+    "url": "https://github.com/epicman25"
+  },
+  "homepage": "https://github.com/epicman25/gargantua-theme",
+  "repository": "https://github.com/epicman25/gargantua-theme",
+  "logo": "assets/logo.svg"
+}

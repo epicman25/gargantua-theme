@@ -1,0 +1,62 @@
+{
+  "id": "gargantua-light",
+  "label": "Gargantua",
+  "mode": "light",
+  "seeds": {
+    "background": "#F5F6F8",
+    "foreground": "#181C24",
+    "primary": "#A8581E",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#8C4514",
+    "sidebar": "#EBEEF2",
+    "card": "#FFFFFF",
+    "homeGlow": "#C8754424",
+    "border": "#181C2418",
+    "cardBorder": "#181C2422",
+    "link": "#1E6091",
+    "success": "#1F7A4D",
+    "warning": "#9A5B0A",
+    "error": "#B83B32",
+    "sidebarStrong": "#E1E5EC",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#181C2438",
+    "cardBorderStrong": "#181C2444"
+  },
+  "syntax": {
+    "comment": "#5B6575",
+    "punctuation": "#545D6B",
+    "property": "#1E6091",
+    "deleted": "#B83B32",
+    "inserted": "#1F7A4D",
+    "tag": "#A84A24",
+    "constant": "#9A5B0A",
+    "number": "#9A5B0A",
+    "string": "#1E6B47",
+    "attrName": "#A8581E",
+    "builtin": "#186B78",
+    "operator": "#4A5260",
+    "variable": "#181C24",
+    "attrValue": "#1E6B47",
+    "keyword": "#A8581E",
+    "function": "#1E6091",
+    "className": "#7C4314",
+    "regex": "#9E3A4A"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/gargantua-light-home.svg",
+      "rendering": "auto",
+      "opacity": 0.92
+    },
+    "chat": {
+      "src": "assets/gargantua-light-chat.svg",
+      "rendering": "auto",
+      "opacity": 0.65
+    },
+    "chatColumn": {
+      "src": "assets/gargantua-light-chat-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}
