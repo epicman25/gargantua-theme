@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="blurSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="blurMid" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="blurGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="cloudWarp" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.024" numOctaves="3" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="34" xChannelSelector="R" yChannelSelector="G" result="warped"/>
+      <feGaussianBlur in="warped" stdDeviation="8"/>
+    </filter>
+
+    <clipPath id="lightRearClip">
+      <rect x="-1200" y="-600" width="2400" height="600"/>
+    </clipPath>
+    <clipPath id="lightFrontClip">
+      <rect x="-1200" y="0" width="2400" height="600"/>
+    </clipPath>
+
+    <!-- Miller's Planet Orbital Daylight Sky -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DCE6F2"/>
+      <stop offset="48%" stop-color="#EDF2F7"/>
+      <stop offset="100%" stop-color="#F5F6F8"/>
+    </linearGradient>
+
+    <radialGradient id="skyWarmGlow" cx="50%" cy="40%" r="46%">
+      <stop offset="0%" stop-color="#E8B884" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#D69E66" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#EDF2F7" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="lightRingGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#C87A40" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="42%" stop-color="#E8B884" stop-opacity="0.62"/>
+      <stop offset="68%" stop-color="#C87A40" stop-opacity="0.45"/>
+      <stop offset="90%" stop-color="#A8581E" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#A8581E" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="lightArchGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#E8B884" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#FFFFFF" stop-opacity="0.66"/>
+      <stop offset="56%" stop-color="#E8B884" stop-opacity="0.48"/>
+      <stop offset="85%" stop-color="#C87A40" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#C87A40" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="mistyHorizonSphere" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2B3544" stop-opacity="0.22"/>
+      <stop offset="76%" stop-color="#344052" stop-opacity="0.25"/>
+      <stop offset="96%" stop-color="#4A576B" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#EDF2F7" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="cloudWispGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#FFFFFF" stop-opacity="0.62"/>
+      <stop offset="55%" stop-color="#F5F7FA" stop-opacity="0.72"/>
+      <stop offset="82%" stop-color="#FFFFFF" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <style>
+      .sky-float {
+        animation: floatSky 32s ease-in-out infinite;
+        transform-origin: 0 0;
+      }
+      .cloud-drift-a {
+        animation: driftCloudA 36s ease-in-out infinite;
+      }
+      .cloud-drift-b {
+        animation: driftCloudB 44s ease-in-out infinite;
+      }
+      .ring-shimmer {
+        animation: shimmer 9s ease-in-out infinite;
+      }
+      .light-stream {
+        stroke-dasharray: 280 220 180 320;
+        animation: flowLight1000 18s linear infinite;
+      }
+
+      @keyframes floatSky {
+        0%, 100% { transform: translate(0px, 0px) scale(1); }
+        50% { transform: translate(4px, -2px) scale(1.015); }
+      }
+      @keyframes driftCloudA {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(36px); }
+      }
+      @keyframes driftCloudB {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(-28px); }
+      }
+      @keyframes shimmer {
+        0%, 100% { opacity: 0.78; }
+        50% { opacity: 1; }
+      }
+      @keyframes flowLight1000 {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: -1000; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .sky-float, .cloud-drift-a, .cloud-drift-b, .ring-shimmer, .light-stream {
+          animation: none !important;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Orbital Daylight Atmosphere -->
+  <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+  <rect width="1920" height="1080" fill="url(#skyWarmGlow)"/>
+
+  <!-- Distant Misty Gargantua in the Miller's Planet Sky -->
+  <g transform="translate(960, 520)">
+    <g class="sky-float">
+    <!-- Rear 3/4 accretion arc -->
+    <g transform="rotate(7)" clip-path="url(#lightRearClip)">
+      <ellipse cx="0" cy="0" rx="840" ry="225" fill="none" stroke="url(#lightRingGrad)" stroke-width="46" filter="url(#blurGlow)" opacity="0.58"/>
+      <ellipse cx="0" cy="0" rx="540" ry="145" fill="none" stroke="url(#lightRingGrad)" stroke-width="22" filter="url(#blurMid)" opacity="0.65"/>
+      <ellipse class="light-stream" cx="0" cy="0" rx="410" ry="112" fill="none" stroke="#FFFFFF" stroke-width="3" filter="url(#blurSoft)" opacity="0.72"/>
+    </g>
+
+    <!-- Upper gravitational lensing dome -->
+    <g transform="rotate(7)">
+      <path d="M -460 10 C -335 -82 -230 -275 0 -280 C 230 -275 335 -82 460 10" fill="none" stroke="url(#lightArchGrad)" stroke-width="28" filter="url(#blurGlow)" opacity="0.76"/>
+      <path d="M -380 8 C -285 -72 -200 -245 0 -250 C 200 -245 285 -72 380 8" fill="none" stroke="url(#lightArchGrad)" stroke-width="8" filter="url(#blurSoft)" opacity="0.82"/>
+    </g>
+
+    <!-- Misty pale-daylight silhouette of the event horizon -->
+    <circle cx="0" cy="0" r="142" fill="url(#mistyHorizonSphere)" filter="url(#blurSoft)"/>
+    <circle class="ring-shimmer" cx="0" cy="0" r="141" fill="none" stroke="#FFFFFF" stroke-width="2.2" filter="url(#blurSoft)" opacity="0.76"/>
+
+    <!-- Front 3/4 accretion arc -->
+    <g transform="rotate(7)" clip-path="url(#lightFrontClip)">
+      <ellipse cx="0" cy="0" rx="840" ry="225" fill="none" stroke="url(#lightRingGrad)" stroke-width="52" filter="url(#blurGlow)" opacity="0.72"/>
+      <ellipse cx="0" cy="0" rx="540" ry="145" fill="none" stroke="url(#lightRingGrad)" stroke-width="26" filter="url(#blurMid)" opacity="0.82"/>
+      <ellipse cx="0" cy="0" rx="340" ry="92" fill="none" stroke="#FFFFFF" stroke-width="9" filter="url(#blurSoft)" opacity="0.86"/>
+      <ellipse class="light-stream" cx="0" cy="0" rx="410" ry="112" fill="none" stroke="#FFFFFF" stroke-width="3.5" filter="url(#blurSoft)" opacity="0.88"/>
+    </g>
+    </g>
+  </g>
+
+  <!-- High-Altitude Drifting Cloud Wisps -->
+  <g class="cloud-drift-a" opacity="0.75">
+    <ellipse cx="540" cy="590" rx="680" ry="44" fill="url(#cloudWispGrad)" filter="url(#cloudWarp)"/>
+    <ellipse cx="1360" cy="645" rx="620" ry="38" fill="url(#cloudWispGrad)" filter="url(#cloudWarp)"/>
+  </g>
+  <g class="cloud-drift-b" opacity="0.68">
+    <ellipse cx="960" cy="710" rx="860" ry="52" fill="url(#cloudWispGrad)" filter="url(#cloudWarp)"/>
+  </g>
+</svg>

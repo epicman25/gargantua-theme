@@ -1,0 +1,413 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- GPU-friendly Gaussian blur filters with expanded bounds -->
+    <filter id="blurSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <filter id="blurMid" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="blurGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="blurWide" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+    <filter id="plasmaWarp" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.032" numOctaves="3" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G" result="warped"/>
+      <feGaussianBlur in="warped" stdDeviation="4"/>
+    </filter>
+
+    <!-- 3D Accretion Disk Occlusion Clip Paths -->
+    <clipPath id="diskRearClip">
+      <rect x="-1300" y="-600" width="2600" height="600"/>
+    </clipPath>
+    <clipPath id="diskFrontClip">
+      <rect x="-1300" y="0" width="2600" height="600"/>
+    </clipPath>
+
+    <!-- Void & Ambient Nebula Gradients -->
+    <radialGradient id="coreAmbient" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#B86432" stop-opacity="0.24"/>
+      <stop offset="36%" stop-color="#5A2810" stop-opacity="0.14"/>
+      <stop offset="72%" stop-color="#1A1516" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0B0D10" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="nebulaTopLeft" cx="10%" cy="12%" r="45%">
+      <stop offset="0%" stop-color="#3B5C78" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#1D3042" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0B0D10" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="nebulaBottomRight" cx="88%" cy="88%" r="48%">
+      <stop offset="0%" stop-color="#3B5C78" stop-opacity="0.13"/>
+      <stop offset="55%" stop-color="#1D3042" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0B0D10" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Gravitational Lensing Funnel & Bowl Gradients (Doppler-beamed left) -->
+    <linearGradient id="lensArchBright" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#FFF7EB" stop-opacity="0.08"/>
+      <stop offset="22%" stop-color="#FFF7EB" stop-opacity="0.92"/>
+      <stop offset="48%" stop-color="#F2CCA0" stop-opacity="0.86"/>
+      <stop offset="74%" stop-color="#E2A466" stop-opacity="0.58"/>
+      <stop offset="92%" stop-color="#B85A2B" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6E3216" stop-opacity="0.04"/>
+    </linearGradient>
+
+    <linearGradient id="lensArchOuter" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#C87544" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#E2A466" stop-opacity="0.56"/>
+      <stop offset="52%" stop-color="#B85A2B" stop-opacity="0.46"/>
+      <stop offset="80%" stop-color="#6E3216" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0B0D10" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="lensLowerBowl" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#C87544" stop-opacity="0.05"/>
+      <stop offset="28%" stop-color="#F2CCA0" stop-opacity="0.68"/>
+      <stop offset="55%" stop-color="#E2A466" stop-opacity="0.54"/>
+      <stop offset="82%" stop-color="#9E4A22" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#3A1708" stop-opacity="0.04"/>
+    </linearGradient>
+
+    <!-- Event Horizon Volumetric Sphere & Directional Photon Rings -->
+    <radialGradient id="eventHorizon" cx="46%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#050507"/>
+      <stop offset="82%" stop-color="#070709"/>
+      <stop offset="95%" stop-color="#100D0E"/>
+      <stop offset="100%" stop-color="#221915"/>
+    </radialGradient>
+
+    <linearGradient id="photonRingDoppler" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="32%" stop-color="#FFF9F0"/>
+      <stop offset="68%" stop-color="#F2CCA0"/>
+      <stop offset="100%" stop-color="#E2A466"/>
+    </linearGradient>
+
+    <!-- 3D Accretion Disk Gradients: Rear (hazier/receding) vs Front (sharper/Doppler-beamed) -->
+    <linearGradient id="diskRearGlow" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#9E4A22" stop-opacity="0.04"/>
+      <stop offset="20%" stop-color="#E2A466" stop-opacity="0.34"/>
+      <stop offset="44%" stop-color="#F2CCA0" stop-opacity="0.46"/>
+      <stop offset="68%" stop-color="#C87544" stop-opacity="0.32"/>
+      <stop offset="90%" stop-color="#6E3216" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#3A1708" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <linearGradient id="diskFrontGlow" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#C86D3B" stop-opacity="0.06"/>
+      <stop offset="16%" stop-color="#F5D6A8" stop-opacity="0.56"/>
+      <stop offset="36%" stop-color="#FFF9F0" stop-opacity="0.78"/>
+      <stop offset="62%" stop-color="#E2A466" stop-opacity="0.54"/>
+      <stop offset="86%" stop-color="#7D3314" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#3A1708" stop-opacity="0.04"/>
+    </linearGradient>
+
+    <linearGradient id="diskCoreFlare" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#E8C49A" stop-opacity="0.12"/>
+      <stop offset="16%" stop-color="#FFF9F0" stop-opacity="0.94"/>
+      <stop offset="36%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="62%" stop-color="#F5D6A8" stop-opacity="0.82"/>
+      <stop offset="86%" stop-color="#C86D3B" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#7D3314" stop-opacity="0.06"/>
+    </linearGradient>
+
+    <linearGradient id="diskDustBand" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#2A1107" stop-opacity="0.1"/>
+      <stop offset="18%" stop-color="#5C240E" stop-opacity="0.74"/>
+      <stop offset="44%" stop-color="#2E1208" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="#240D05" stop-opacity="0.9"/>
+      <stop offset="88%" stop-color="#1A0904" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0B0D10" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <linearGradient id="plasmaStreamGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#FFF9F0" stop-opacity="0.24"/>
+      <stop offset="22%" stop-color="#FFF9F0" stop-opacity="0.95"/>
+      <stop offset="48%" stop-color="#F5D6A8" stop-opacity="0.9"/>
+      <stop offset="76%" stop-color="#C86D3B" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#7D3314" stop-opacity="0.14"/>
+    </linearGradient>
+
+    <linearGradient id="anamorphicFlare" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#8DC4E8" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#8DC4E8" stop-opacity="0.18"/>
+      <stop offset="48%" stop-color="#FFF7EB" stop-opacity="0.65"/>
+      <stop offset="68%" stop-color="#E2A466" stop-opacity="0.28"/>
+      <stop offset="86%" stop-color="#8DC4E8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#8DC4E8" stop-opacity="0"/>
+    </linearGradient>
+
+    <style>
+      /* Multi-plane 3D camera parallax */
+      .parallax-far {
+        animation: driftFar 38s ease-in-out infinite;
+      }
+      .parallax-mid {
+        animation: driftMid 30s ease-in-out infinite;
+      }
+      .camera-float {
+        animation: floatCore 28s ease-in-out infinite;
+        transform-origin: 0 0;
+      }
+
+      /* Star twinkle */
+      .star {
+        animation: twinkle 8s ease-in-out infinite;
+      }
+      .s1 { animation-duration: 5.8s; animation-delay: 0s; }
+      .s2 { animation-duration: 7.4s; animation-delay: -2.1s; }
+      .s3 { animation-duration: 9.2s; animation-delay: -4.4s; }
+      .s4 { animation-duration: 6.7s; animation-delay: -1.5s; }
+      .s5 { animation-duration: 10.6s; animation-delay: -5.8s; }
+
+      /* Orbiting lensing filaments and photon pulse */
+      .orbit-slow {
+        animation: spinCw 84s linear infinite;
+      }
+      .orbit-rev {
+        animation: spinCcw 68s linear infinite;
+      }
+      .photon-pulse {
+        animation: photonBreathe 7s ease-in-out infinite;
+      }
+      .nebula-drift {
+        animation: nebulaBreathe 18s ease-in-out infinite;
+      }
+
+      /* Seamless loop math: dasharray sums = 1000 or 1200 matching keyframe offsets */
+      .disk-stream-fast {
+        stroke-dasharray: 280 220 190 310;
+        animation: flowOrbit1000 12s linear infinite;
+      }
+      .disk-stream-med {
+        stroke-dasharray: 350 250 210 390;
+        animation: flowOrbit1200 18s linear infinite;
+      }
+      .disk-stream-slow {
+        stroke-dasharray: 320 280 240 360;
+        animation: flowOrbit1200 25s linear infinite;
+      }
+      .ember-orbit-fast {
+        stroke-dasharray: 6 244 10 240 8 242 6 244;
+        animation: flowOrbit1000 9.5s linear infinite;
+      }
+      .ember-orbit-med {
+        stroke-dasharray: 5 295 8 292 6 294 5 295;
+        animation: flowOrbit1200 14.5s linear infinite;
+      }
+      .lens-stream {
+        stroke-dasharray: 220 280 180 320;
+        animation: flowOrbit1000 14s linear infinite;
+      }
+      .lens-stream-rev {
+        stroke-dasharray: 180 320 160 340;
+        animation: flowOrbit1000Rev 17s linear infinite;
+      }
+
+      @keyframes driftFar {
+        0%, 100% { transform: translate(0px, 0px); }
+        50% { transform: translate(-3px, 2px); }
+      }
+      @keyframes driftMid {
+        0%, 100% { transform: translate(0px, 0px); }
+        50% { transform: translate(-8px, 5px); }
+      }
+      @keyframes floatCore {
+        0%, 100% { transform: translate(0px, 0px) scale(1); }
+        50% { transform: translate(5px, -3px) scale(1.02); }
+      }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.25; }
+        50% { opacity: 0.92; }
+      }
+      @keyframes spinCw {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes spinCcw {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes photonBreathe {
+        0%, 100% { opacity: 0.78; }
+        50% { opacity: 1; }
+      }
+      @keyframes nebulaBreathe {
+        0%, 100% { opacity: 0.82; }
+        50% { opacity: 1; }
+      }
+      @keyframes flowOrbit1000 {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: -1000; }
+      }
+      @keyframes flowOrbit1000Rev {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: 1000; }
+      }
+      @keyframes flowOrbit1200 {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: -1200; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .parallax-far, .parallax-mid, .camera-float, .star, .orbit-slow, .orbit-rev, .photon-pulse, .nebula-drift,
+        .disk-stream-fast, .disk-stream-med, .disk-stream-slow, .ember-orbit-fast, .ember-orbit-med, .lens-stream, .lens-stream-rev {
+          animation: none !important;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- 1. Obsidian Space Backdrop -->
+  <rect width="1920" height="1080" fill="#0B0D10"/>
+
+  <!-- FAR PARALLAX PLANE: Nebulae & Micro-Stars -->
+  <g class="parallax-far">
+    <rect class="nebula-drift" width="1920" height="1080" fill="url(#nebulaTopLeft)"/>
+    <rect class="nebula-drift" width="1920" height="1080" fill="url(#nebulaBottomRight)"/>
+    <rect class="nebula-drift" width="1920" height="1080" fill="url(#coreAmbient)"/>
+
+    <circle class="star s3" cx="195" cy="162" r="0.75" fill="#F5E6D3"/>
+    <circle class="star s4" cx="352" cy="215" r="0.8" fill="#E8C49A"/>
+    <circle class="star s1" cx="145" cy="285" r="0.75" fill="#8DC4E8"/>
+    <circle class="star s3" cx="685" cy="140" r="0.75" fill="#F5E6D3"/>
+    <circle class="star s2" cx="1475" cy="54" r="0.8" fill="#8DC4E8"/>
+    <circle class="star s5" cx="1560" cy="295" r="0.8" fill="#E8C49A"/>
+    <circle class="star s2" cx="1668" cy="390" r="0.8" fill="#F5E6D3"/>
+    <circle class="star s3" cx="318" cy="718" r="0.8" fill="#E8C49A"/>
+    <circle class="star s5" cx="565" cy="910" r="0.75" fill="#8DC4E8"/>
+    <circle class="star s4" cx="290" cy="975" r="0.85" fill="#F5E6D3"/>
+    <circle class="star s5" cx="1315" cy="878" r="0.8" fill="#A8D0EB"/>
+    <circle class="star s1" cx="1675" cy="860" r="0.85" fill="#F5E6D3"/>
+    <circle class="star s4" cx="980" cy="1015" r="0.8" fill="#8DC4E8"/>
+  </g>
+
+  <!-- MID PARALLAX PLANE: Closer Ice-Blue & Champagne Stars -->
+  <g class="parallax-mid">
+    <circle class="star s1" cx="110" cy="88" r="1.2" fill="#8DC4E8"/>
+    <circle class="star s2" cx="275" cy="68" r="1.4" fill="#A8D0EB"/>
+    <circle class="star s5" cx="448" cy="112" r="1.1" fill="#F5E6D3"/>
+    <circle class="star s2" cx="562" cy="74" r="1.2" fill="#A8D0EB"/>
+
+    <circle class="star s4" cx="1290" cy="92" r="1.0" fill="#A8D0EB"/>
+    <circle class="star s1" cx="1395" cy="168" r="1.3" fill="#F5E6D3"/>
+    <circle class="star s5" cx="1548" cy="126" r="1.5" fill="#A8D0EB"/>
+    <circle class="star s3" cx="1612" cy="212" r="1.8" fill="#8DC4E8"/>
+    <circle class="star s1" cx="1685" cy="88" r="1.0" fill="#F5E6D3"/>
+    <circle class="star s2" cx="1742" cy="176" r="1.2" fill="#E8C49A"/>
+    <circle class="star s4" cx="1820" cy="62" r="1.1" fill="#A8D0EB"/>
+    <circle class="star s1" cx="1765" cy="318" r="1.3" fill="#8DC4E8"/>
+    <circle class="star s4" cx="1848" cy="410" r="1.1" fill="#A8D0EB"/>
+
+    <circle class="star s2" cx="95" cy="680" r="1.0" fill="#8DC4E8"/>
+    <circle class="star s5" cx="168" cy="745" r="1.3" fill="#F5E6D3"/>
+    <circle class="star s1" cx="242" cy="812" r="1.6" fill="#A8D0EB"/>
+    <circle class="star s4" cx="365" cy="792" r="1.8" fill="#8DC4E8"/>
+    <circle class="star s2" cx="428" cy="868" r="1.1" fill="#F5E6D3"/>
+    <circle class="star s1" cx="496" cy="748" r="1.4" fill="#A8D0EB"/>
+    <circle class="star s3" cx="140" cy="935" r="1.2" fill="#A8D0EB"/>
+    <circle class="star s2" cx="638" cy="835" r="1.0" fill="#E8C49A"/>
+    <circle class="star s1" cx="725" cy="952" r="1.2" fill="#8DC4E8"/>
+
+    <circle class="star s3" cx="1210" cy="940" r="1.1" fill="#F5E6D3"/>
+    <circle class="star s1" cx="1405" cy="968" r="1.4" fill="#8DC4E8"/>
+    <circle class="star s2" cx="1512" cy="895" r="1.2" fill="#E8C49A"/>
+    <circle class="star s4" cx="1588" cy="985" r="1.5" fill="#A8D0EB"/>
+    <circle class="star s3" cx="1748" cy="942" r="1.3" fill="#8DC4E8"/>
+    <circle class="star s5" cx="1835" cy="885" r="1.0" fill="#E8C49A"/>
+    <circle class="star s2" cx="1878" cy="1010" r="1.2" fill="#F5E6D3"/>
+    <circle class="star s1" cx="845" cy="992" r="1.1" fill="#F5E6D3"/>
+  </g>
+
+  <!-- FOREGROUND 3D CORE: Gently floating Gargantua Assembly -->
+  <g transform="translate(960, 540)">
+    <g class="camera-float">
+
+    <!-- LAYER A: Rear Half of 3/4 Accretion Disk (receding, hazier behind event horizon) -->
+    <g transform="rotate(7)" clip-path="url(#diskRearClip)">
+      <ellipse cx="0" cy="0" rx="980" ry="265" fill="none" stroke="url(#diskRearGlow)" stroke-width="58" filter="url(#blurWide)" opacity="0.58"/>
+      <ellipse cx="0" cy="0" rx="770" ry="208" fill="none" stroke="url(#diskRearGlow)" stroke-width="44" filter="url(#plasmaWarp)" opacity="0.56"/>
+      <ellipse cx="0" cy="0" rx="610" ry="166" fill="none" stroke="url(#diskDustBand)" stroke-width="24" filter="url(#blurMid)" opacity="0.68"/>
+      <ellipse cx="0" cy="0" rx="460" ry="126" fill="none" stroke="url(#diskCoreFlare)" stroke-width="18" filter="url(#blurMid)" opacity="0.62"/>
+      <ellipse cx="0" cy="0" rx="310" ry="86" fill="none" stroke="url(#diskCoreFlare)" stroke-width="12" filter="url(#blurSoft)" opacity="0.72"/>
+
+      <!-- Receding rear plasma streams & embers -->
+      <ellipse class="disk-stream-slow" cx="0" cy="0" rx="830" ry="225" fill="none" stroke="url(#diskRearGlow)" stroke-width="4.5" filter="url(#blurSoft)" opacity="0.52"/>
+      <ellipse class="disk-stream-med" cx="0" cy="0" rx="560" ry="152" fill="none" stroke="url(#plasmaStreamGrad)" stroke-width="3.5" filter="url(#blurSoft)" opacity="0.62"/>
+      <ellipse class="disk-stream-fast" cx="0" cy="0" rx="380" ry="104" fill="none" stroke="url(#plasmaStreamGrad)" stroke-width="2.8" filter="url(#blurSoft)" opacity="0.7"/>
+      <ellipse class="ember-orbit-fast" cx="0" cy="0" rx="430" ry="118" fill="none" stroke="#FFF9F0" stroke-width="2.2" stroke-linecap="round" filter="url(#blurSoft)" opacity="0.55"/>
+    </g>
+
+    <!-- LAYER B: 3D Bent-Spacetime Gravitational Lensing Funnel & Lower Bowl -->
+    <g transform="rotate(7)">
+      <!-- Upper lensing funnel sweeping up from disk wings and arching over the event horizon -->
+      <path d="M -620 14 C -440 -95 -285 -345 0 -350 C 285 -345 440 -95 620 14" fill="none" stroke="url(#lensArchOuter)" stroke-width="58" filter="url(#blurWide)" opacity="0.68"/>
+      <path d="M -540 12 C -390 -90 -260 -318 0 -322 C 260 -318 390 -90 540 12" fill="none" stroke="url(#lensArchOuter)" stroke-width="36" filter="url(#plasmaWarp)" opacity="0.72"/>
+      <path d="M -460 10 C -335 -85 -235 -285 0 -290 C 235 -285 335 -85 460 10" fill="none" stroke="url(#lensArchBright)" stroke-width="18" filter="url(#blurMid)" opacity="0.86"/>
+      <path d="M -390 8 C -295 -75 -210 -255 0 -260 C 210 -255 295 -75 390 8" fill="none" stroke="url(#lensArchBright)" stroke-width="6.5" filter="url(#blurSoft)" opacity="0.9"/>
+
+      <!-- Animated plasma flowing up left wing, over the lensing dome, and down right wing -->
+      <path class="lens-stream" d="M -490 10 C -350 -86 -242 -295 0 -300 C 242 -295 350 -86 490 10" fill="none" stroke="#FFF7EB" stroke-width="3" filter="url(#blurSoft)" opacity="0.72"/>
+      <path class="lens-stream-rev" d="M -420 8 C -310 -78 -220 -265 0 -270 C 220 -265 310 -78 420 8" fill="none" stroke="#F2CCA0" stroke-width="2.2" filter="url(#blurSoft)" opacity="0.62"/>
+
+      <!-- Lower gravitational lensing bowl tucked beneath the event horizon -->
+      <path d="M -330 16 C -250 175 -145 248 0 250 C 145 248 250 175 330 16" fill="none" stroke="url(#lensLowerBowl)" stroke-width="34" filter="url(#blurGlow)" opacity="0.72"/>
+      <path d="M -290 14 C -220 155 -130 220 0 222 C 130 220 220 155 290 14" fill="none" stroke="url(#lensLowerBowl)" stroke-width="12" filter="url(#blurMid)" opacity="0.78"/>
+      <path d="M -255 12 C -195 138 -115 196 0 198 C 115 196 195 138 255 12" fill="none" stroke="url(#lensArchBright)" stroke-width="3.5" filter="url(#blurSoft)" opacity="0.68"/>
+    </g>
+
+    <!-- Orbiting Lensing Filaments around the inner Einstein sphere -->
+    <g class="orbit-slow" opacity="0.58">
+      <circle cx="0" cy="0" r="218" fill="none" stroke="#FFF4E4" stroke-width="2" stroke-dasharray="190 90 120 150 240 120" filter="url(#blurSoft)"/>
+      <circle cx="0" cy="0" r="244" fill="none" stroke="#E8C49A" stroke-width="2.8" stroke-dasharray="280 140 160 200" filter="url(#blurMid)" opacity="0.72"/>
+    </g>
+    <g class="orbit-rev" opacity="0.5">
+      <circle cx="0" cy="0" r="182" fill="none" stroke="#FFF4E4" stroke-width="1.4" stroke-dasharray="110 85 170 95" filter="url(#blurSoft)"/>
+      <circle cx="0" cy="0" r="264" fill="none" stroke="#C87544" stroke-width="3" stroke-dasharray="160 130 240 170" filter="url(#blurMid)"/>
+    </g>
+
+    <!-- LAYER C: Volumetric Event Horizon & Dual Einstein Photon Rings -->
+    <circle class="photon-pulse" cx="0" cy="0" r="164" fill="none" stroke="#F2CCA0" stroke-width="12" filter="url(#blurMid)" opacity="0.5"/>
+    <circle cx="0" cy="0" r="148" fill="url(#eventHorizon)"/>
+    <!-- Primary Doppler-brightened photon ring -->
+    <circle class="photon-pulse" cx="0" cy="0" r="149.5" fill="none" stroke="url(#photonRingDoppler)" stroke-width="2.8" filter="url(#blurSoft)"/>
+    <circle class="photon-pulse" cx="0" cy="0" r="149" fill="none" stroke="#FFFFFF" stroke-width="1.15"/>
+    <!-- Secondary ultra-thin Einstein ring -->
+    <circle class="photon-pulse" cx="0" cy="0" r="158" fill="none" stroke="url(#photonRingDoppler)" stroke-width="0.9" filter="url(#blurSoft)" opacity="0.62"/>
+    <!-- Subtle IMAX anamorphic lens flare at Doppler-brightened left photon-ring junction -->
+    <ellipse class="photon-pulse" cx="-150" cy="8" rx="320" ry="3.5" transform="rotate(4 -150 8)" fill="url(#anamorphicFlare)" filter="url(#blurSoft)" opacity="0.72"/>
+
+    <!-- LAYER D: Front Half of 3/4 Accretion Disk (closer, thicker, sharper, Doppler-beamed) -->
+    <g transform="rotate(7)" clip-path="url(#diskFrontClip)">
+      <!-- Wide warm copper-amber foreground glow -->
+      <ellipse cx="0" cy="0" rx="990" ry="268" fill="none" stroke="url(#diskFrontGlow)" stroke-width="82" filter="url(#blurWide)" opacity="0.78"/>
+      <ellipse cx="0" cy="0" rx="790" ry="214" fill="none" stroke="url(#diskFrontGlow)" stroke-width="64" filter="url(#plasmaWarp)" opacity="0.76"/>
+
+      <!-- Tapered 3D crescent dust lanes (thickest closest to viewer, tapering toward limbs) -->
+      <path d="M -760 0 A 760 206 0 0 0 760 0 A 760 174 0 0 1 -760 0 Z" fill="url(#diskDustBand)" filter="url(#blurMid)" opacity="0.88"/>
+      <path d="M -560 0 A 560 154 0 0 0 560 0 A 560 130 0 0 1 -560 0 Z" fill="url(#diskDustBand)" filter="url(#blurSoft)" opacity="0.86"/>
+
+      <!-- Hot inner champagne-white plasma bands -->
+      <ellipse cx="0" cy="0" rx="485" ry="132" fill="none" stroke="url(#diskCoreFlare)" stroke-width="26" filter="url(#blurMid)" opacity="0.92"/>
+      <ellipse cx="0" cy="0" rx="335" ry="92" fill="none" stroke="url(#diskCoreFlare)" stroke-width="19" filter="url(#blurSoft)" opacity="0.98"/>
+      <ellipse cx="0" cy="0" rx="238" ry="67" fill="none" stroke="#FFFFFF" stroke-width="5.5" filter="url(#blurSoft)" opacity="0.88"/>
+
+      <!-- Continuous animated plasma streams & glowing embers sweeping across the foreground -->
+      <ellipse class="disk-stream-slow" cx="0" cy="0" rx="830" ry="225" fill="none" stroke="url(#diskFrontGlow)" stroke-width="7.5" filter="url(#blurSoft)" opacity="0.78"/>
+      <ellipse class="disk-stream-med" cx="0" cy="0" rx="560" ry="152" fill="none" stroke="url(#plasmaStreamGrad)" stroke-width="5.5" filter="url(#blurSoft)" opacity="0.9"/>
+      <ellipse class="disk-stream-fast" cx="0" cy="0" rx="380" ry="104" fill="none" stroke="url(#plasmaStreamGrad)" stroke-width="4.2" filter="url(#blurSoft)" opacity="0.96"/>
+      <ellipse class="disk-stream-fast" cx="0" cy="0" rx="260" ry="72" fill="none" stroke="#FFFDF8" stroke-width="2.8" filter="url(#blurSoft)" opacity="0.92"/>
+
+      <!-- Orbiting glowing embers -->
+      <ellipse class="ember-orbit-fast" cx="0" cy="0" rx="430" ry="118" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" filter="url(#blurSoft)" opacity="0.88"/>
+      <ellipse class="ember-orbit-med" cx="0" cy="0" rx="680" ry="185" fill="none" stroke="#F5D6A8" stroke-width="3.6" stroke-linecap="round" filter="url(#blurSoft)" opacity="0.76"/>
+    </g>
+
+    </g>
+  </g>
+</svg>

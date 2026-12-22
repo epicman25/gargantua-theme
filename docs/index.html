@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark" data-surface="home">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gargantua — Interstellar Theme for Google Antigravity</title>
+  <meta name="description" content="Interstellar Gargantua dark and light theme plugin for Google Antigravity with 3D CSS-animated space wallpapers." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <style>
+    :root {
+      --bg: #0B0D10;
+      --fg: #EDE6DC;
+      --primary: #E2A466;
+      --primary-fg: #0B0D10;
+      --code-fg: #F2CCA0;
+      --card: rgba(19, 21, 26, 0.84);
+      --card-solid: #13151A;
+      --border: rgba(232, 196, 154, 0.18);
+      --link: #8DC4E8;
+      --success: #7FC49E;
+      --warning: #F0B96B;
+      --error: #E87A6D;
+      --syn-comment: #7D8694;
+      --syn-keyword: #E2A466;
+      --syn-string: #A8D0B6;
+      --syn-fn: #8DC4E8;
+      --syn-num: #F0B96B;
+      --syn-class: #F2CCA0;
+      --scrim: rgba(11, 13, 16, 0);
+    }
+
+    html[data-mode="light"] {
+      --bg: #F5F6F8;
+      --fg: #181C24;
+      --primary: #A8581E;
+      --primary-fg: #FFFFFF;
+      --code-fg: #8C4514;
+      --card: rgba(255, 255, 255, 0.86);
+      --card-solid: #FFFFFF;
+      --border: rgba(24, 28, 36, 0.16);
+      --link: #1E6091;
+      --success: #1F7A4D;
+      --warning: #9A5B0A;
+      --error: #B83B32;
+      --syn-comment: #5B6575;
+      --syn-keyword: #A8581E;
+      --syn-string: #1E6B47;
+      --syn-fn: #1E6091;
+      --syn-num: #9A5B0A;
+      --syn-class: #7C4314;
+      --scrim: rgba(245, 246, 248, 0);
+    }
+
+    html[data-mode="dark"][data-surface="chat"] { --scrim: rgba(11, 13, 16, 0.54); }
+    html[data-mode="light"][data-surface="chat"] { --scrim: rgba(245, 246, 248, 0.45); }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      line-height: 1.6;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .wallpaper {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .wallpaper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: opacity 0.45s ease;
+    }
+
+    .wallpaper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--scrim);
+      transition: background 0.4s ease;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Top Glassmorphic Nav */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 18px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 32px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand img { width: 32px; height: 32px; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: rgba(127, 127, 127, 0.12);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg button, .btn-ghost {
+      border: none;
+      background: transparent;
+      color: var(--fg);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+
+    .seg button.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+    }
+
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Hero Card */
+    .hero {
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 1.02rem;
+      opacity: 0.88;
+      max-width: 66ch;
+      margin-bottom: 22px;
+    }
+
+    .install-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: rgba(127, 127, 127, 0.1);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      max-width: 680px;
+    }
+
+    .install-box code {
+      flex: 1;
+      min-width: 240px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      color: var(--code-fg);
+      word-break: break-all;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.9; }
+
+    /* Grid for Code Preview & Swatches */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .panel {
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .panel h2 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    pre {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .c-cmt { color: var(--syn-comment); font-style: italic; }
+    .c-kw { color: var(--syn-keyword); font-weight: 600; }
+    .c-str { color: var(--syn-string); }
+    .c-fn { color: var(--syn-fn); }
+    .c-num { color: var(--syn-num); }
+    .c-cls { color: var(--syn-class); }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card-solid);
+      cursor: pointer;
+      text-align: left;
+      color: var(--fg);
+      font: inherit;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .swatch:hover { border-color: var(--primary); transform: translateY(-1px); }
+
+    .dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .swatch-meta { display: flex; flex-direction: column; min-width: 0; }
+    .swatch-name { font-size: 0.78rem; font-weight: 600; }
+    .swatch-hex { font-size: 0.74rem; opacity: 0.75; font-family: ui-monospace, monospace; }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 0.82rem;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-solid);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wallpaper">
+    <img id="bg-img" src="./assets/gargantua-home.svg" alt="Gargantua animated background" />
+  </div>
+
+  <main class="container">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./assets/logo.svg" alt="Gargantua Logo" />
+        <span>Gargantua Theme</span>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Theme mode">
+          <button id="btn-dark" class="active" type="button">Dark</button>
+          <button id="btn-light" type="button">Light</button>
+        </div>
+        <div class="seg" role="group" aria-label="Wallpaper surface">
+          <button id="btn-home" class="active" type="button">Home</button>
+          <button id="btn-chat" type="button">Chat</button>
+        </div>
+        <a class="btn-ghost" href="https://github.com/epicman25/gargantua-theme" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Google Antigravity Theme Plugin · v1.0.0</div>
+      <h1>Event Horizon meets Miller's Planet.</h1>
+      <p class="subtitle">
+        A space-inspired theme with 3D CSS-animated SVG wallpapers, champagne-amber accretion accents, cool starlight links, and WCAG AA contrast across Dark and Light modes.
+      </p>
+      <div class="install-box">
+        <code id="install-cmd">agy plugin install https://github.com/epicman25/gargantua-theme</code>
+        <button id="copy-btn" class="btn-primary" type="button">Copy</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>
+          <span>Syntax &amp; UI Preview</span>
+          <span style="font-size:0.78rem;color:var(--link)">gargantua.ts</span>
+        </h2>
+        <pre><code><span class="c-cmt">// Relativistic accretion disk parameters</span>
+<span class="c-kw">export interface</span> <span class="c-cls">SingularityConfig</span> {
+  name: <span class="c-str">"Gargantua"</span>;
+  spinFactor: <span class="c-num">0.998</span>;
+  dopplerShift: <span class="c-kw">true</span>;
+}
+
+<span class="c-kw">export function</span> <span class="c-fn">renderHorizon</span>(cfg: <span class="c-cls">SingularityConfig</span>) {
+  <span class="c-kw">const</span> status = <span class="c-str">`Orbiting ${cfg.name}`</span>;
+  <span class="c-kw">return</span> { status, stable: cfg.spinFactor &lt; <span class="c-num">1</span> };
+}</code></pre>
+        <div class="status-row">
+          <span class="pill" style="color:var(--success)">● Success</span>
+          <span class="pill" style="color:var(--warning)">▲ Warning</span>
+          <span class="pill" style="color:var(--error)">■ Error</span>
+          <span class="pill" style="color:var(--link)">↗ Link Token</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>
+          <span>Color Palette</span>
+          <span id="swatch-hint" style="font-size:0.78rem;opacity:0.72">Click to copy hex</span>
+        </h2>
+        <div id="swatches" class="swatches"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PALETTES = {
+      dark: [
+        ["Background", "#0B0D10"],
+        ["Card", "#13151A"],
+        ["Foreground", "#EDE6DC"],
+        ["Primary", "#E2A466"],
+        ["Inline Code", "#F2CCA0"],
+        ["Link", "#8DC4E8"],
+        ["Success", "#7FC49E"],
+        ["Warning", "#F0B96B"],
+        ["Error", "#E87A6D"],
+        ["Comment", "#7D8694"]
+      ],
+      light: [
+        ["Background", "#F5F6F8"],
+        ["Card", "#FFFFFF"],
+        ["Foreground", "#181C24"],
+        ["Primary", "#A8581E"],
+        ["Inline Code", "#8C4514"],
+        ["Link", "#1E6091"],
+        ["Success", "#1F7A4D"],
+        ["Warning", "#9A5B0A"],
+        ["Error", "#B83B32"],
+        ["Comment", "#5B6575"]
+      ]
+    };
+
+    const WALLPAPERS = {
+      dark: { home: "./assets/gargantua-home.svg", chat: "./assets/gargantua-chat.svg" },
+      light: { home: "./assets/gargantua-light-home.svg", chat: "./assets/gargantua-light-chat.svg" }
+    };
+
+    let mode = "dark";
+    let surface = "home";
+
+    const root = document.documentElement;
+    const bgImg = document.getElementById("bg-img");
+    const swatchesEl = document.getElementById("swatches");
+    const hintEl = document.getElementById("swatch-hint");
+
+    function renderSwatches() {
+      swatchesEl.innerHTML = "";
+      for (const [name, hex] of PALETTES[mode]) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swatch";
+        btn.innerHTML = `<span class="dot" style="background:${hex}"></span><span class="swatch-meta"><span class="swatch-name">${name}</span><span class="swatch-hex">${hex}</span></span>`;
+        btn.addEventListener("click", () => {
+          navigator.clipboard?.writeText(hex);
+          hintEl.textContent = `Copied ${hex}`;
+          setTimeout(() => { hintEl.textContent = "Click to copy hex"; }, 1400);
+        });
+        swatchesEl.appendChild(btn);
+      }
+    }
+
+    function updateView() {
+      root.setAttribute("data-mode", mode);
+      root.setAttribute("data-surface", surface);
+      bgImg.src = WALLPAPERS[mode][surface];
+      document.getElementById("btn-dark").classList.toggle("active", mode === "dark");
+      document.getElementById("btn-light").classList.toggle("active", mode === "light");
+      document.getElementById("btn-home").classList.toggle("active", surface === "home");
+      document.getElementById("btn-chat").classList.toggle("active", surface === "chat");
+      renderSwatches();
+    }
+
+    document.getElementById("btn-dark").addEventListener("click", () => { mode = "dark"; updateView(); });
+    document.getElementById("btn-light").addEventListener("click", () => { mode = "light"; updateView(); });
+    document.getElementById("btn-home").addEventListener("click", () => { surface = "home"; updateView(); });
+    document.getElementById("btn-chat").addEventListener("click", () => { surface = "chat"; updateView(); });
+
+    const copyBtn = document.getElementById("copy-btn");
+    copyBtn.addEventListener("click", () => {
+      const cmd = document.getElementById("install-cmd").textContent;
+      navigator.clipboard?.writeText(cmd);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => { copyBtn.textContent = "Copy"; }, 1500);
+    });
+
+    updateView();
+  </script>
+</body>
+</html>
